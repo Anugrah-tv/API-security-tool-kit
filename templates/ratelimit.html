@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header"><h5>Rate Limiting Testing</h5></div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Burst Request Count</label>
+                <input type="number" name="burst_count" class="form-control" value="50" min="1" max="1000">
+                <div class="form-text">Number of requests to send in the burst test.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Delay Between Requests (seconds)</label>
+                <input type="number" step="0.1" name="delay" class="form-control" value="0.1" min="0" max="10">
+            </div>
+            <div class="alert alert-warning">
+                <strong>Warning:</strong> Controlled burst testing only on authorized environments. Excessive volume may be considered abuse.
+            </div>
+            <button type="submit" class="btn btn-primary">Run Rate Limit Tests</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+
+        {% if state.rate_results %}
+        <hr>
+        <h6>Rate Limit Results ({{ state.rate_results|length }})</h6>
+        <table class="table table-striped table-sm">
+            <thead>
+                <tr><th>Endpoint</th><th>Method</th><th>Requests Sent</th><th>Rate Limited</th><th>Detail</th></tr>
+            </thead>
+            <tbody>
+                {% for r in state.rate_results %}
+                <tr>
+                    <td>{{ r.endpoint }}</td>
+                    <td>{{ r.method }}</td>
+                    <td>{{ r.requests_sent }}</td>
+                    <td>{{ 'Yes' if r.rate_limited else 'No' }}</td>
+                    <td>{{ r.detail }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header"><h5>OWASP API Security Top 10 Checklist</h5></div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input type="checkbox" name="https" class="form-check-input" id="https">
+                        <label class="form-check-label" for="https">HTTPS Enforcement</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input type="checkbox" name="sensitive_info" class="form-check-input" id="sensitive_info">
+                        <label class="form-check-label" for="sensitive_info">Sensitive Info Exposure</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input type="checkbox" name="detailed_errors" class="form-check-input" id="detailed_errors">
+                        <label class="form-check-label" for="detailed_errors">Detailed Errors Exposed</label>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">CORS Allow-Origin</label>
+                <input type="text" name="cors_origin" class="form-control" placeholder="https://example.com or *">
+                <div class="form-check">
+                    <input type="checkbox" name="cors_credentials" class="form-check-input" id="cors_credentials">
+                    <label class="form-check-label" for="cors_credentials">Allow-Credentials enabled</label>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Security Headers Present (comma-separated)</label>
+                <input type="text" name="security_headers" class="form-control" placeholder="x-content-type-options, x-frame-options, strict-transport-security">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Input Validation (validated total)</label>
+                <input type="text" name="input_validation" class="form-control" placeholder="5 6">
+                <div class="form-label">API Inventory (documented total)</label>
+                <input type="text" name="inventory" class="form-control" placeholder="5 6">
+            </div>
+            <hr>
+            <h6>OWASP Top 10 Checks</h6>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input type="radio" name="bola" value="pass" class="form-check-input" id="bola_pass">
+                        <label class="form-check-label" for="bola_pass">API1 BOLA: Pass</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" name="bola" value="fail" class="form-check-input" id="bola_fail">
+                        <label class="form-check-label" for="bola_fail">API1 BOLA: Fail</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input type="radio" name="auth_strength" value="pass" class="form-check-input" id="auth_pass">
+                        <label class="form-check-label" for="auth_pass">API2 Auth: Pass</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" name="auth_strength" value="fail" class="form-check-input" id="auth_fail">
+                        <label class="form-check-label" for="auth_fail">API2 Auth: Fail</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input type="radio" name="bfla" value="pass" class="form-check-input" id="bfla_pass">
+                        <label class="form-check-label" for="bfla_pass">API5 BFLA: Pass</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" name="bfla" value="fail" class="form-check-input" id="bfla_fail">
+                        <label class="form-check-label" for="bfla_fail">API5 BFLA: Fail</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input type="radio" name="ssrf" value="pass" class="form-check-input" id="ssrf_pass">
+                        <label class="form-check-label" for="ssrf_pass">API7 SSRF: Pass</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" name="ssrf" value="fail" class="form-check-input" id="ssrf_fail">
+                        <label class="form-check-label" for="ssrf_fail">API7 SSRF: Fail</label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Run Checklist Assessment</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+
+        {% if state.checklist_items %}
+        <hr>
+        <h6>Checklist Results</h6>
+        <table class="table table-striped table-sm">
+            <thead>
+                <tr><th>Category</th><th>Check</th><th>Status</th><th>Evidence</th><th>Remediation</th></tr>
+            </thead>
+            <tbody>
+                {% for item in state.checklist_items %}
+                <tr>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.check }}</td>
+                    <td><span class="badge bg-{{ 'success' if item.status == 'pass' else 'danger' }}">{{ item.status }}</span></td>
+                    <td>{{ item.evidence }}</td>
+                    <td>{{ item.remediation }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="alert alert-info">
+            <strong>Score:</strong> {{ state.checklist_summary.score or 0 }}%  |
+            <strong>Passed:</strong> {{ state.checklist_summary.passed or 0 }}  |
+            <strong>Failed:</strong> {{ state.checklist_summary.failed or 0 }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

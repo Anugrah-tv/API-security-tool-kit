@@ -1,0 +1,414 @@
+{
+  "target": "https://api.example.com",
+  "endpoints": [
+    {
+      "url": "https://api.example.com/users",
+      "method": "GET",
+      "path": "/users",
+      "parameters": [
+        "page",
+        "limit"
+      ],
+      "requires_auth": true,
+      "category": "users",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://api.example.com/users",
+      "method": "POST",
+      "path": "/users",
+      "parameters": [],
+      "requires_auth": true,
+      "category": "users",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "path": "/users/{id}",
+      "parameters": [
+        "id"
+      ],
+      "requires_auth": true,
+      "category": "users",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "path": "/users/{id}",
+      "parameters": [
+        "id"
+      ],
+      "requires_auth": true,
+      "category": "users",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://api.example.com/public/status",
+      "method": "GET",
+      "path": "/public/status",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "public",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "path": "/admin/reports",
+      "parameters": [],
+      "requires_auth": true,
+      "category": "admin",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    }
+  ],
+  "auth_findings": [
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No token provided to analyze",
+      "severity": "info"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No token provided to analyze",
+      "severity": "info"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No token provided to analyze",
+      "severity": "info"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No token provided to analyze",
+      "severity": "info"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/public/status",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No response",
+      "severity": "info"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No token provided to analyze",
+      "severity": "info"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    }
+  ],
+  "rate_results": [
+    {
+      "endpoint": "https://api.example.com/users",
+      "method": "GET",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://api.example.com/users",
+      "method": "POST",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "GET",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://api.example.com/users/{id}",
+      "method": "DELETE",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://api.example.com/public/status",
+      "method": "GET",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://api.example.com/admin/reports",
+      "method": "GET",
+      "requests_sent": 0,
+      "status_codes": {},
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    }
+  ],
+  "checklist_summary": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "na": 0,
+    "score": 66.67
+  },
+  "checklist_items": [
+    {
+      "category": "Security Misconfiguration",
+      "check": "HTTPS enforcement",
+      "status": "pass",
+      "evidence": "Base URL: https://api.example.com",
+      "remediation": "Enforce HTTPS/TLS for all API traffic"
+    },
+    {
+      "category": "Sensitive Information Exposure",
+      "check": "Sensitive information exposure",
+      "status": "pass",
+      "evidence": "Patterns found: none",
+      "remediation": "Remove sensitive data from API responses"
+    },
+    {
+      "category": "Error handling",
+      "check": "Error handling",
+      "status": "fail",
+      "evidence": "Detailed error messages exposed",
+      "remediation": "Return generic error messages to clients"
+    }
+  ]
+}

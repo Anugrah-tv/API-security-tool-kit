@@ -1,0 +1,65 @@
+openapi: 3.0.0
+info:
+  title: Sample API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users
+      tags:
+        - users
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+    post:
+      summary: Create user
+      tags:
+        - users
+      security:
+        - bearerAuth: []
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      tags:
+        - users
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+    delete:
+      summary: Delete user
+      tags:
+        - users
+      security:
+        - bearerAuth: []
+  /public/status:
+    get:
+      summary: Public status
+      tags:
+        - public
+  /admin/reports:
+    get:
+      summary: Admin reports
+      tags:
+        - admin
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
