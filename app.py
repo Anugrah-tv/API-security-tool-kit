@@ -16,12 +16,15 @@ from api_stk.discovery import EndpointDiscovery, Endpoint
 from api_stk.auth_testing import AuthSecurityTester
 from api_stk.rate_limit import RateLimitTester
 from api_stk.checklist import APISecurityChecklist
-from api_stk.reporter import build_report, write_json
+from api_stk.reporter import build_report, write_json, write_pdf
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("APISTK_SECRET_KEY", "dev-secret-change-me")
 
-STATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web_state")
+import os
+
+STATE_DIR = "/tmp/web_state"
+
 os.makedirs(STATE_DIR, exist_ok=True)
 
 _jobs: dict[str, dict] = {}
@@ -240,7 +243,7 @@ def report():
 
 @app.route("/report/download")
 def report_download():
-    job_id = _ensure_job()
+    job_id = session.get("job_id")
     state = _load_job(job_id)
     report_data = build_report(
         target=state.get("target", ""),
@@ -254,6 +257,24 @@ def report_download():
     write_json(report_data, out_path)
     from flask import send_file
     return send_file(out_path, as_attachment=True, download_name="api_security_report.json")
+
+
+@app.route("/report/download/pdf")
+def report_download_pdf():
+    job_id = session.get("job_id")
+    state = _load_job(job_id)
+    report_data = build_report(
+        target=state.get("target", ""),
+        endpoints=state.get("endpoints", []),
+        auth_findings=state.get("auth_findings", []),
+        rate_results=state.get("rate_results", []),
+        checklist_summary=state.get("checklist_summary", {}),
+        checklist_items=state.get("checklist_items", []),
+    )
+    out_path = os.path.join(STATE_DIR, f"{job_id}_report.pdf")
+    write_pdf(report_data, out_path)
+    from flask import send_file
+    return send_file(out_path, as_attachment=True, download_name="api_security_report.pdf")
 
 
 @app.route("/api/status")
@@ -285,4 +306,4 @@ def reset():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True, threaded=True)
