@@ -8,14 +8,14 @@ from __future__ import annotations
 
 import base64
 import json
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urljoin
 
 import requests
 
-from .config import DEFAULT_TIMEOUT, DEFAULT_USER_AGENT, DEFAULT_VERIFY_SSL
+from .config import DEFAULT_TIMEOUT, DEFAULT_USER_AGENT, DEFAULT_VERIFY_SSL, CONCURRENT_REQUESTS
 from .discovery import Endpoint
 
 
@@ -237,7 +237,7 @@ class AuthSecurityTester:
 
     def run_all(self, endpoints: list[Endpoint], user_token: str | None = None,
                 admin_token: str | None = None) -> list[AuthFinding]:
-        for ep in endpoints:
+        def test_one(ep: Endpoint) -> None:
             if ep.requires_auth:
                 self.test_missing_authentication(ep)
                 self.test_invalid_token(ep)
@@ -247,6 +247,11 @@ class AuthSecurityTester:
                 self.test_rbac(ep, user_token=user_token, admin_token=admin_token)
             else:
                 self.test_missing_authentication(ep)
+
+        with ThreadPoolExecutor(max_workers=CONCURRENT_REQUESTS) as executor:
+            futures = {executor.submit(test_one, ep): ep for ep in endpoints}
+            for future in as_completed(futures):
+                future.result()
         return self.findings
 
     def print_findings(self) -> None:

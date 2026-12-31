@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.web_state/
+web_state/
+.env
+.env.local
+*.env
+.DS_Store
+venv/
+.venv/

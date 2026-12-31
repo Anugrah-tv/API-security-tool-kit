@@ -6,14 +6,14 @@ Only for use on authorized environments.
 
 from __future__ import annotations
 
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urljoin
 
 import requests
 
-from .config import BURST_DELAY, BURST_REQUEST_COUNT, DEFAULT_TIMEOUT, DEFAULT_USER_AGENT, DEFAULT_VERIFY_SSL, RATE_LIMIT_STATUS_CODE
+from .config import BURST_DELAY, BURST_REQUEST_COUNT, DEFAULT_TIMEOUT, DEFAULT_USER_AGENT, DEFAULT_VERIFY_SSL, CONCURRENT_REQUESTS, RATE_LIMIT_STATUS_CODE
 from .discovery import Endpoint
 
 
@@ -69,26 +69,36 @@ class RateLimitTester:
         rate_limited = False
         first_429_at: int | None = None
 
-        for i in range(self.burst_count):
+        limit_headers_lock = __import__("threading").Lock()
+        status_lock = __import__("threading").Lock()
+
+        def send_request(i: int) -> tuple[int, dict[str, str] | None, int | None]:
             resp = self._request(endpoint.method, url)
             if resp is None:
-                continue
-            status_codes[resp.status_code] = status_codes.get(resp.status_code, 0) + 1
-
-            # Capture rate limit headers
+                return i, None, None
+            headers = {}
             for h in ("ratelimit-limit", "ratelimit-remaining", "ratelimit-reset",
                       "retry-after", "x-ratelimit-limit", "x-ratelimit-remaining",
                       "x-ratelimit-reset"):
                 if h in resp.headers:
-                    limit_headers[h] = resp.headers[h]
+                    headers[h] = resp.headers[h]
+            return i, resp.status_code, headers
 
-            if resp.status_code == RATE_LIMIT_STATUS_CODE:
-                rate_limited = True
-                if first_429_at is None:
-                    first_429_at = i + 1
-
-            if self.delay > 0:
-                time.sleep(self.delay)
+        with ThreadPoolExecutor(max_workers=CONCURRENT_REQUESTS) as executor:
+            futures = {executor.submit(send_request, i): i for i in range(self.burst_count)}
+            for future in as_completed(futures):
+                i, status_code, headers = future.result()
+                if status_code is None:
+                    continue
+                with status_lock:
+                    status_codes[status_code] = status_codes.get(status_code, 0) + 1
+                if headers:
+                    with limit_headers_lock:
+                        limit_headers.update(headers)
+                if status_code == RATE_LIMIT_STATUS_CODE:
+                    rate_limited = True
+                    if first_429_at is None or i + 1 < first_429_at:
+                        first_429_at = i + 1
 
         if rate_limited:
             detail = f"Rate limited after {first_429_at} requests (HTTP 429 observed)"

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Optional
 from urllib.parse import urljoin, urlparse
@@ -142,11 +143,11 @@ class EndpointDiscovery:
               max_pages: int = MAX_CRAWL_PAGES) -> list[Endpoint]:
         """Crawl the target to discover endpoints (authorized use only)."""
         start = start_url or self.base_url
-        to_crawl = [(start, 0)]
+        to_crawl = deque([(start, 0)])
         discovered: list[Endpoint] = []
 
         while to_crawl and len(self.visited_urls) < max_pages:
-            url, depth = to_crawl.pop(0)
+            url, depth = to_crawl.popleft()
             if url in self.visited_urls or depth > max_depth:
                 continue
             self.visited_urls.add(url)

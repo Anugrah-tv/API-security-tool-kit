@@ -6,3 +6,5 @@ click>=8.1.7
 jsonschema>=4.20.0
 flask>=3.0.0
 werkzeug>=3.0.0
+reportlab>=4.0.0
+gunicorn>=21.0.0
