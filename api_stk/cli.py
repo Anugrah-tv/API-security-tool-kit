@@ -13,7 +13,7 @@ from .auth_testing import AuthSecurityTester
 from .checklist import APISecurityChecklist
 from .discovery import EndpointDiscovery
 from .rate_limit import RateLimitTester
-from .reporter import build_report, write_json
+from .reporter import build_report, write_json, write_pdf
 
 STATE_FILE = ".api_stk_state.json"
 
@@ -39,17 +39,15 @@ def _save_state(state: dict) -> None:
               help="Request timeout in seconds")
 @click.option("--no-verify-ssl", is_flag=True, default=False,
               help="Disable SSL certificate verification")
-@click.option("--output", "-o", help="Write JSON report to file")
 @click.option("--state", default=STATE_FILE, show_default=True,
               help="State file for persisting results across commands")
 @click.pass_context
-def cli(ctx, target, timeout, no_verify_ssl, output, state):
+def cli(ctx, target, timeout, no_verify_ssl, state):
     """API Security Testing Toolkit."""
     ctx.ensure_object(dict)
     ctx.obj["target"] = target
     ctx.obj["timeout"] = timeout
     ctx.obj["verify_ssl"] = not no_verify_ssl
-    ctx.obj["output"] = output
     ctx.obj["state"] = state
     ctx.obj["_state"] = _load_state()
     if target:
@@ -230,14 +228,12 @@ def checklist(ctx, https, cors_origin, cors_credentials, security_headers,
 
 
 @cli.command()
+@click.option("--output", "-o", help="Write JSON report to file")
+@click.option("--pdf", help="Write PDF report to file")
 @click.pass_context
-def report(ctx):
-    """Write combined JSON report to output file from persisted state."""
-    output = ctx.obj.get("output")
+def report(ctx, output, pdf):
+    """Write combined JSON/PDF report to output file from persisted state."""
     state = ctx.obj["_state"]
-    if not output:
-        click.echo("Error: --output is required", err=True)
-        sys.exit(1)
 
     report = build_report(
         target=state.get("target", ""),
@@ -247,8 +243,18 @@ def report(ctx):
         checklist_summary=state.get("checklist_summary", {}),
         checklist_items=state.get("checklist_items", []),
     )
-    write_json(report, output)
-    click.echo(f"Report written to {output}")
+
+    if output:
+        write_json(report, output)
+        click.echo(f"JSON report written to {output}")
+
+    if pdf:
+        write_pdf(report, pdf)
+        click.echo(f"PDF report written to {pdf}")
+
+    if not output and not pdf:
+        click.echo("Error: --output or --pdf is required", err=True)
+        sys.exit(1)
 
 
 def main():

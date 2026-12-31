@@ -261,7 +261,7 @@ def report_download():
 
 @app.route("/report/download/pdf")
 def report_download_pdf():
-    job_id = session.get("job_id")
+    job_id = _ensure_job()
     state = _load_job(job_id)
     report_data = build_report(
         target=state.get("target", ""),

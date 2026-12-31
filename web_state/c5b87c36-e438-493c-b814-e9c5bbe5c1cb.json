@@ -1,8 +1,996 @@
 {
-  "target": "",
-  "endpoints": [],
-  "auth_findings": [],
-  "rate_results": [],
+  "target": "https://petstore.swagger.io/v2",
+  "endpoints": [
+    {
+      "url": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "path": "/pet",
+      "parameters": [],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "path": "/pet",
+      "parameters": [],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "path": "/pet/findByStatus",
+      "parameters": [
+        "status"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "path": "/pet/findByTags",
+      "parameters": [
+        "tags"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "path": "/pet/{petId}",
+      "parameters": [
+        "petId"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "path": "/pet/{petId}",
+      "parameters": [
+        "petId"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "path": "/pet/{petId}",
+      "parameters": [
+        "petId"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "path": "/pet/{petId}/uploadImage",
+      "parameters": [
+        "petId"
+      ],
+      "requires_auth": true,
+      "category": "pet",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "path": "/store/inventory",
+      "parameters": [],
+      "requires_auth": true,
+      "category": "store",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "GET",
+      "path": "/store/order/{orderId}",
+      "parameters": [
+        "orderId"
+      ],
+      "requires_auth": false,
+      "category": "store",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "DELETE",
+      "path": "/store/order/{orderId}",
+      "parameters": [
+        "orderId"
+      ],
+      "requires_auth": false,
+      "category": "store",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/store/order",
+      "method": "POST",
+      "path": "/store/order",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "store",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user",
+      "method": "POST",
+      "path": "/user",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/logout",
+      "method": "GET",
+      "path": "/user/logout",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/createWithArray",
+      "method": "POST",
+      "path": "/user/createWithArray",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/createWithList",
+      "method": "POST",
+      "path": "/user/createWithList",
+      "parameters": [],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "GET",
+      "path": "/user/{username}",
+      "parameters": [
+        "username"
+      ],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "PUT",
+      "path": "/user/{username}",
+      "parameters": [
+        "username"
+      ],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "DELETE",
+      "path": "/user/{username}",
+      "parameters": [
+        "username"
+      ],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    },
+    {
+      "url": "https://petstore.swagger.io/v2/user/login",
+      "method": "GET",
+      "path": "/user/login",
+      "parameters": [
+        "username",
+        "password"
+      ],
+      "requires_auth": false,
+      "category": "user",
+      "source": "openapi",
+      "status_code": null,
+      "response_headers": {}
+    }
+  ],
+  "auth_findings": [
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByStatus;admin; Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByStatus?role=admin; Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByStatus?admin=true",
+      "severity": "critical"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByTags;admin; Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByTags?role=admin; Bypass variant returned 200: https://petstore.swagger.io/v2/pet/findByTags?admin=true",
+      "severity": "critical"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No bypass indicators found",
+      "severity": "info"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Invalid Token",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - invalid token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "Expired Token",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - expired token accepted",
+      "severity": "high"
+    },
+    {
+      "test": "JWT Security Configuration",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Not a standard JWT (not 3 parts)",
+      "severity": "high"
+    },
+    {
+      "test": "Authentication Bypass",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Bypass variant returned 200: https://petstore.swagger.io/v2/store/inventory;admin; Bypass variant returned 200: https://petstore.swagger.io/v2/store/inventory?role=admin; Bypass variant returned 200: https://petstore.swagger.io/v2/store/inventory?admin=true",
+      "severity": "critical"
+    },
+    {
+      "test": "Role-Based Access Control",
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "vulnerable": false,
+      "detail": "No tokens provided",
+      "severity": "info"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/store/order",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/logout",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/createWithArray",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/createWithList",
+      "method": "POST",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "PUT",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "DELETE",
+      "vulnerable": true,
+      "detail": "No response - accessible without authentication",
+      "severity": "high"
+    },
+    {
+      "test": "Missing Authentication",
+      "endpoint": "https://petstore.swagger.io/v2/user/login",
+      "method": "GET",
+      "vulnerable": true,
+      "detail": "Status 200 - accessible without authentication",
+      "severity": "high"
+    }
+  ],
+  "rate_results": [
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet",
+      "method": "PUT",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByStatus",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "200": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/findByTags",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "200": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}",
+      "method": "DELETE",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/pet/{petId}/uploadImage",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/store/inventory",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "200": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/store/order/{orderId}",
+      "method": "DELETE",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/store/order",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/logout",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "200": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/createWithArray",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/createWithList",
+      "method": "POST",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "PUT",
+      "requests_sent": 50,
+      "status_codes": {
+        "415": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/{username}",
+      "method": "DELETE",
+      "requests_sent": 50,
+      "status_codes": {
+        "404": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    },
+    {
+      "endpoint": "https://petstore.swagger.io/v2/user/login",
+      "method": "GET",
+      "requests_sent": 50,
+      "status_codes": {
+        "200": 50
+      },
+      "rate_limited": false,
+      "limit_headers": {},
+      "detail": "No rate limit detected (no HTTP 429 during burst)"
+    }
+  ],
   "checklist_summary": {},
   "checklist_items": []
 }
